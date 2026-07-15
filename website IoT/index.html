@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mini-plateforme interactive pour apprendre à contrôler une LED avec un ESP32, Arduino Cloud et un téléphone."
+    />
+    <title>Mission LED Connectée | ESP32 & Arduino Cloud</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar" aria-label="Navigation principale">
+        <div class="brand-zone">
+          <button
+            id="sidebarToggle"
+            class="icon-button menu-toggle"
+            type="button"
+            aria-label="Masquer le menu des étapes"
+            aria-controls="stepSidebar"
+            aria-expanded="true"
+            title="Afficher ou masquer les étapes"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>
+              <strong>Mission LED Connectée</strong>
+              <small>ESP32 + Arduino Cloud</small>
+            </span>
+          </a>
+        </div>
+        <div class="progress-card navbar-progress">
+          <div class="progress-summary">
+            <span class="progress-label">Progression du parcours</span>
+            <p id="currentStepLabel">Accueil</p>
+            <strong id="progressText">0 %</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="topTroubleshootingButton" class="ghost-button" type="button" data-action="jump-troubleshooting">Dépannage</button>
+          <button class="ghost-button reset-button" type="button" data-action="reset-progress">Recommencer</button>
+        </div>
+      </header>
+
+      <aside id="stepSidebar" class="sidebar" aria-label="Menu des étapes">
+        <nav id="stepNav" class="step-nav" aria-label="Liste des étapes"></nav>
+      </aside>
+
+      <main class="main-content">
+        <section id="accueil" class="home-view"></section>
+        <section id="lesson" class="lesson-view" hidden></section>
+        <section id="completion" class="completion-view" hidden></section>
+        <section id="troubleshooting" class="troubleshooting-view"></section>
+        <footer class="site-footer">
+          <p>Tous les droits sont réservés à Mohamed Rayen Borgi.</p>
+        </footer>
+      </main>
+    </div>
+
+    <div class="modal" id="imageModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Agrandissement de l'image">
+      <button class="modal-close" type="button" aria-label="Fermer l'image agrandie">×</button>
+      <figure>
+        <img src="" alt="" />
+        <figcaption></figcaption>
+      </figure>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div id="stepCelebration" class="step-celebration" role="status" aria-live="polite" aria-hidden="true">
+      <div class="celebration-panel">
+        <img class="celebration-robot" src="assets/celebration-robot.png" alt="Petit robot heureux qui célèbre la réussite" />
+        <div class="celebration-speech">
+          <span>Étape réussie</span>
+          <p id="celebrationMessage">Bravo, continue comme ça !</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
